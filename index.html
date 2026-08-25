@@ -27,6 +27,8 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Outfit', sans-serif;
+            /* XOÁ HIỆU ỨNG CHỚP XANH KHI BẤM TRÊN ĐIỆN THOẠI */
+            -webkit-tap-highlight-color: transparent; 
         }
 
         body {
@@ -71,7 +73,6 @@
             position: relative;
         }
 
-        /* Fix lỗi dẹt avatar: Bắt buộc hình tròn với aspect-ratio */
         .avatar {
             display: block;
             width: 100%;
@@ -140,13 +141,16 @@
             text-decoration: none;
             font-size: 18px;
             transition: all 0.3s ease;
+            /* Đảm bảo không hiện viền khi focus */
+            outline: none; 
         }
 
-        .social-btn:hover {
+        .social-btn:hover, .social-btn:active {
             background-color: #fff;
             color: #000;
             transform: translateY(-5px) scale(1.1);
             box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+            outline: none;
         }
 
         /* --- EQUALIZER GRAPH (THANH NHẢY) --- */
@@ -157,7 +161,7 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
             display: flex;
             justify-content: space-between;
-            align-items: flex-end; /* Căn các cột từ dưới lên */
+            align-items: flex-end;
             height: 100px;
             gap: 4px;
             overflow: hidden;
@@ -165,7 +169,7 @@
 
         .eq-col {
             display: flex;
-            flex-direction: column-reverse; /* Pixel lấp đầy từ dưới lên trên */
+            flex-direction: column-reverse;
             gap: 2px;
             flex: 1;
         }
@@ -208,14 +212,13 @@
             font-size: 15px;
             color: #dcdcdc;
             cursor: default;
-            /* Hiệu ứng trượt lên khi tải trang */
             opacity: 0;
             transform: translateY(20px);
             animation: slideUpFade 0.6s ease forwards;
             transition: all 0.3s ease;
+            -webkit-tap-highlight-color: transparent; /* Fix thêm cho bio */
         }
 
-        /* Delay cho từng dòng bio trượt lên lần lượt */
         .about-list li:nth-child(1) { animation-delay: 0.1s; }
         .about-list li:nth-child(2) { animation-delay: 0.2s; }
         .about-list li:nth-child(3) { animation-delay: 0.3s; }
@@ -225,8 +228,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Hiệu ứng phát sáng & phóng to nhẹ khi hover vào Bio */
-        .about-list li:hover {
+        .about-list li:hover, .about-list li:active {
             color: #ffffff;
             transform: scale(1.03) translateX(5px);
             text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
@@ -239,7 +241,7 @@
             transition: 0.3s ease;
         }
 
-        .about-list li:hover i {
+        .about-list li:hover i, .about-list li:active i {
             color: var(--accent-green);
             transform: scale(1.2);
         }
@@ -268,7 +270,6 @@
         .skill-bar-fill {
             height: 100%;
             border-radius: 10px;
-            /* Hiệu ứng thanh skill chạy từ 0 đến điểm kết thúc */
             width: 0; 
             transition: width 1.5s cubic-bezier(0.1, 0.5, 0.1, 1);
         }
@@ -295,10 +296,8 @@
         <!-- Header Card -->
         <header class="card profile-header">
             <div class="avatar-wrapper">
-                <!-- Avatar: onerror sẽ load một ảnh mèo dự phòng nếu bạn chưa kịp up ảnh lên github -->
-                <img src="1000000615.jpg" 
-                     onerror="this.src='https://i.pinimg.com/736x/87/11/4a/87114a8f949437190011ec8c4e47087f.jpg'" 
-                     alt="Nguyen Huy Avatar" class="avatar">
+                <!-- SỬ DỤNG LINK ẢNH TRỰC TUYẾN ĐỂ CHẮC CHẮN HIỂN THỊ 100% -->
+                <img src="https://i.pinimg.com/736x/87/11/4a/87114a8f949437190011ec8c4e47087f.jpg" alt="Nguyen Huy Avatar" class="avatar">
             </div>
             
             <p class="greeting">Hello everyone. I'm Nguyen Huy</p>
@@ -314,7 +313,6 @@
                 <a href="#" class="social-btn"><i class="fas fa-music"></i></a>
             </div>
 
-            <!-- Thanh sóng nhạc (Equalizer) giống hệt -->
             <div class="equalizer-graph" id="equalizer"></div>
         </header>
 
@@ -382,25 +380,15 @@
 
     </div>
 
-    <!-- Script tạo thanh nhảy (Equalizer) -->
     <script>
         const equalizer = document.getElementById('equalizer');
-        const numCols = 18; // Số cột (bars)
-        const numRows = 8;  // Số hạt pixel mỗi cột
+        const numCols = 18; 
+        const numRows = 8;  
 
-        // Bảng màu từ dưới (0) lên trên (7)
         const colors = [
-            '#26a641', // Tầng 1: Xanh lá đậm
-            '#26a641', // Tầng 2: Xanh lá đậm
-            '#39d353', // Tầng 3: Xanh lá nhạt
-            '#39d353', // Tầng 4: Xanh lá nhạt
-            '#00b3ff', // Tầng 5: Xanh dương
-            '#00b3ff', // Tầng 6: Xanh dương
-            '#ffcc00', // Tầng 7: Vàng
-            '#ff0055'  // Tầng 8: Đỏ hồng
+            '#26a641', '#26a641', '#39d353', '#39d353', '#00b3ff', '#00b3ff', '#ffcc00', '#ff0055'  
         ];
 
-        // Tạo khung lưới
         for (let i = 0; i < numCols; i++) {
             const col = document.createElement('div');
             col.className = 'eq-col';
@@ -413,27 +401,23 @@
             equalizer.appendChild(col);
         }
 
-        // Tạo hiệu ứng nhảy liên tục
         setInterval(() => {
             const columns = equalizer.children;
             for (let i = 0; i < columns.length; i++) {
                 const pixels = columns[i].children;
-                // Random chiều cao cho từng cột (Từ 1 đến 8)
                 const activeHeight = Math.floor(Math.random() * (numRows + 2)) - 1; 
 
                 for (let j = 0; j < numRows; j++) {
                     if (j < activeHeight) {
-                        // Bật đèn màu tương ứng với tầng
                         pixels[j].style.backgroundColor = colors[j];
                         pixels[j].style.boxShadow = `0 0 8px ${colors[j]}`;
                     } else {
-                        // Tắt đèn
                         pixels[j].style.backgroundColor = '#1e1e24';
                         pixels[j].style.boxShadow = 'none';
                     }
                 }
             }
-        }, 120); // Tốc độ nhảy: 120ms mỗi nhịp
+        }, 120); 
     </script>
 </body>
 </html>
