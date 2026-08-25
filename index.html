@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NGUYEN HUY Profile</title>
-    <!-- Import FontAwesome cho các icon -->
+    <!-- Import FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Import Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
@@ -16,7 +16,6 @@
             --text-main: #ffffff;
             --text-muted: #a0a0a0;
             --accent-green: #00ff88;
-            --accent-gradient: linear-gradient(90deg, #ff7eb3, #ff758c, #833ab4, #fd1d1d);
             --skill-html: linear-gradient(90deg, #00ff88, #00b3ff);
             --skill-python: linear-gradient(90deg, #ff007f, #7a00ff);
             --skill-node: linear-gradient(90deg, #00ffcc, #0066ff);
@@ -44,6 +43,7 @@
             max-width: 450px;
         }
 
+        /* --- CARD STYLE --- */
         .card {
             background-color: var(--card-bg);
             border-radius: 25px;
@@ -51,32 +51,43 @@
             margin-bottom: 20px;
             border: 1px solid rgba(255, 255, 255, 0.05);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.8s ease-in-out;
         }
 
-        /* --- HEADER SECTION --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HEADER & AVATAR --- */
         .profile-header {
             text-align: center;
-            position: relative;
         }
 
         .avatar-wrapper {
-            position: relative;
             width: 160px;
             height: 160px;
             margin: 0 auto 20px;
+            position: relative;
         }
 
+        /* Fix lỗi dẹt avatar: Bắt buộc hình tròn với aspect-ratio */
         .avatar {
             display: block;
             width: 100%;
             height: 100%;
+            aspect-ratio: 1 / 1; 
             border-radius: 50%;
             object-fit: cover;
-            background-color: #2a2a2d; /* Màu nền dự phòng nếu ảnh lỗi */
+            background-color: #2a2a2d;
             border: 4px solid rgba(255, 255, 255, 0.8);
             box-shadow: 0 0 30px rgba(0, 255, 255, 0.4), 0 0 60px rgba(255, 0, 255, 0.2);
-            position: relative;
-            z-index: 2;
+            animation: pulseAvatar 3s infinite alternate;
+        }
+
+        @keyframes pulseAvatar {
+            0% { box-shadow: 0 0 20px rgba(0, 255, 255, 0.3), 0 0 40px rgba(255, 0, 255, 0.2); }
+            100% { box-shadow: 0 0 40px rgba(0, 255, 255, 0.6), 0 0 80px rgba(255, 0, 255, 0.4); }
         }
 
         .greeting {
@@ -94,6 +105,7 @@
             -webkit-text-fill-color: transparent;
             margin-bottom: 5px;
             text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         .role {
@@ -127,40 +139,46 @@
             color: var(--text-main);
             text-decoration: none;
             font-size: 18px;
-            transition: 0.3s;
+            transition: all 0.3s ease;
         }
 
         .social-btn:hover {
-            background-color: #444;
-            transform: translateY(-3px);
+            background-color: #fff;
+            color: #000;
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
         }
 
-        /* Giả lập bảng đóng góp (Contribution Graph) */
-        .contribution-graph {
+        /* --- EQUALIZER GRAPH (THANH NHẢY) --- */
+        .equalizer-graph {
             background-color: #0f0f11;
             border-radius: 15px;
-            padding: 15px;
-            display: grid;
-            grid-template-columns: repeat(20, 1fr);
-            gap: 3px;
+            padding: 15px 10px;
             border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end; /* Căn các cột từ dưới lên */
+            height: 100px;
+            gap: 4px;
+            overflow: hidden;
         }
 
-        .pixel {
+        .eq-col {
+            display: flex;
+            flex-direction: column-reverse; /* Pixel lấp đầy từ dưới lên trên */
+            gap: 2px;
+            flex: 1;
+        }
+
+        .eq-pixel {
             width: 100%;
-            aspect-ratio: 1;
-            border-radius: 2px;
+            height: 8px;
             background-color: #1e1e24;
+            border-radius: 2px;
+            transition: background-color 0.1s ease, box-shadow 0.1s ease;
         }
-        
-        .pixel.active-1 { background-color: #0e4429; }
-        .pixel.active-2 { background-color: #006d32; }
-        .pixel.active-3 { background-color: #26a641; }
-        .pixel.active-4 { background-color: #39d353; }
-        .pixel.active-blue { background-color: #00b3ff; }
-        .pixel.active-yellow { background-color: #ffcc00; }
 
-        /* --- ABOUT ME SECTION --- */
+        /* --- ABOUT ME SECTION (HIỆU ỨNG BIO) --- */
         .section-title {
             font-size: 18px;
             font-weight: 700;
@@ -189,12 +207,41 @@
             margin-bottom: 15px;
             font-size: 15px;
             color: #dcdcdc;
+            cursor: default;
+            /* Hiệu ứng trượt lên khi tải trang */
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUpFade 0.6s ease forwards;
+            transition: all 0.3s ease;
+        }
+
+        /* Delay cho từng dòng bio trượt lên lần lượt */
+        .about-list li:nth-child(1) { animation-delay: 0.1s; }
+        .about-list li:nth-child(2) { animation-delay: 0.2s; }
+        .about-list li:nth-child(3) { animation-delay: 0.3s; }
+        .about-list li:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes slideUpFade {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hiệu ứng phát sáng & phóng to nhẹ khi hover vào Bio */
+        .about-list li:hover {
+            color: #ffffff;
+            transform: scale(1.03) translateX(5px);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
         }
 
         .about-list i {
             color: #ff7eb3;
             width: 20px;
             text-align: center;
+            transition: 0.3s ease;
+        }
+
+        .about-list li:hover i {
+            color: var(--accent-green);
+            transform: scale(1.2);
         }
 
         /* --- SKILLS SECTION --- */
@@ -208,7 +255,6 @@
             margin-bottom: 8px;
             font-size: 14px;
             font-weight: 600;
-            letter-spacing: 1px;
         }
 
         .skill-bar-bg {
@@ -222,12 +268,15 @@
         .skill-bar-fill {
             height: 100%;
             border-radius: 10px;
+            /* Hiệu ứng thanh skill chạy từ 0 đến điểm kết thúc */
+            width: 0; 
+            transition: width 1.5s cubic-bezier(0.1, 0.5, 0.1, 1);
         }
 
-        .html-css { width: 95%; background: var(--skill-html); }
-        .python { width: 90%; background: var(--skill-python); }
-        .node { width: 85%; background: var(--skill-node); }
-        .database { width: 88%; background: var(--skill-db); }
+        .html-css { background: var(--skill-html); }
+        .python { background: var(--skill-python); }
+        .node { background: var(--skill-node); }
+        .database { background: var(--skill-db); }
 
         /* --- FOOTER --- */
         .footer {
@@ -236,7 +285,6 @@
             color: var(--text-muted);
             margin-top: 30px;
             padding-bottom: 20px;
-            letter-spacing: 1px;
         }
     </style>
 </head>
@@ -247,8 +295,10 @@
         <!-- Header Card -->
         <header class="card profile-header">
             <div class="avatar-wrapper">
-                <!-- Avatar Mèo -->
-                <img src="1000000615.jpg" alt="Nguyen Huy Avatar" class="avatar">
+                <!-- Avatar: onerror sẽ load một ảnh mèo dự phòng nếu bạn chưa kịp up ảnh lên github -->
+                <img src="1000000615.jpg" 
+                     onerror="this.src='https://i.pinimg.com/736x/87/11/4a/87114a8f949437190011ec8c4e47087f.jpg'" 
+                     alt="Nguyen Huy Avatar" class="avatar">
             </div>
             
             <p class="greeting">Hello everyone. I'm Nguyen Huy</p>
@@ -264,8 +314,8 @@
                 <a href="#" class="social-btn"><i class="fas fa-music"></i></a>
             </div>
 
-            <!-- Bảng Contribution giả lập -->
-            <div class="contribution-graph" id="graph"></div>
+            <!-- Thanh sóng nhạc (Equalizer) giống hệt -->
+            <div class="equalizer-graph" id="equalizer"></div>
         </header>
 
         <!-- About Me Card -->
@@ -289,7 +339,7 @@
                     <span>95%</span>
                 </div>
                 <div class="skill-bar-bg">
-                    <div class="skill-bar-fill html-css"></div>
+                    <div class="skill-bar-fill html-css" style="width: 95%;"></div>
                 </div>
             </div>
 
@@ -299,7 +349,7 @@
                     <span>90%</span>
                 </div>
                 <div class="skill-bar-bg">
-                    <div class="skill-bar-fill python"></div>
+                    <div class="skill-bar-fill python" style="width: 90%;"></div>
                 </div>
             </div>
 
@@ -309,7 +359,7 @@
                     <span>85%</span>
                 </div>
                 <div class="skill-bar-bg">
-                    <div class="skill-bar-fill node"></div>
+                    <div class="skill-bar-fill node" style="width: 85%;"></div>
                 </div>
             </div>
 
@@ -319,7 +369,7 @@
                     <span>88%</span>
                 </div>
                 <div class="skill-bar-bg">
-                    <div class="skill-bar-fill database"></div>
+                    <div class="skill-bar-fill database" style="width: 88%;"></div>
                 </div>
             </div>
         </section>
@@ -332,19 +382,58 @@
 
     </div>
 
+    <!-- Script tạo thanh nhảy (Equalizer) -->
     <script>
-        const graph = document.getElementById('graph');
-        const classes = ['', 'active-1', 'active-2', 'active-3', 'active-4', 'active-blue', 'active-yellow'];
-        
-        for(let i = 0; i < 140; i++) {
-            const pixel = document.createElement('div');
-            pixel.className = 'pixel';
-            if (Math.random() > 0.5) {
-                const randomClass = classes[Math.floor(Math.random() * classes.length)];
-                pixel.classList.add(randomClass);
+        const equalizer = document.getElementById('equalizer');
+        const numCols = 18; // Số cột (bars)
+        const numRows = 8;  // Số hạt pixel mỗi cột
+
+        // Bảng màu từ dưới (0) lên trên (7)
+        const colors = [
+            '#26a641', // Tầng 1: Xanh lá đậm
+            '#26a641', // Tầng 2: Xanh lá đậm
+            '#39d353', // Tầng 3: Xanh lá nhạt
+            '#39d353', // Tầng 4: Xanh lá nhạt
+            '#00b3ff', // Tầng 5: Xanh dương
+            '#00b3ff', // Tầng 6: Xanh dương
+            '#ffcc00', // Tầng 7: Vàng
+            '#ff0055'  // Tầng 8: Đỏ hồng
+        ];
+
+        // Tạo khung lưới
+        for (let i = 0; i < numCols; i++) {
+            const col = document.createElement('div');
+            col.className = 'eq-col';
+            
+            for (let j = 0; j < numRows; j++) {
+                const pixel = document.createElement('div');
+                pixel.className = 'eq-pixel';
+                col.appendChild(pixel);
             }
-            graph.appendChild(pixel);
+            equalizer.appendChild(col);
         }
+
+        // Tạo hiệu ứng nhảy liên tục
+        setInterval(() => {
+            const columns = equalizer.children;
+            for (let i = 0; i < columns.length; i++) {
+                const pixels = columns[i].children;
+                // Random chiều cao cho từng cột (Từ 1 đến 8)
+                const activeHeight = Math.floor(Math.random() * (numRows + 2)) - 1; 
+
+                for (let j = 0; j < numRows; j++) {
+                    if (j < activeHeight) {
+                        // Bật đèn màu tương ứng với tầng
+                        pixels[j].style.backgroundColor = colors[j];
+                        pixels[j].style.boxShadow = `0 0 8px ${colors[j]}`;
+                    } else {
+                        // Tắt đèn
+                        pixels[j].style.backgroundColor = '#1e1e24';
+                        pixels[j].style.boxShadow = 'none';
+                    }
+                }
+            }
+        }, 120); // Tốc độ nhảy: 120ms mỗi nhịp
     </script>
 </body>
 </html>
