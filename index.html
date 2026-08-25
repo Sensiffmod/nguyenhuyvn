@@ -251,9 +251,8 @@
             border: 2px solid #2a2a2d;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
             background-color: #000;
-            /* Giữ đúng tỷ lệ 16:9 cho video Youtube */
             position: relative;
-            padding-bottom: 56.25%; 
+            padding-bottom: 56.25%; /* Tỷ lệ 16:9 chuẩn */
             height: 0;
         }
 
@@ -316,8 +315,12 @@
         <!-- Header Card -->
         <header class="card profile-header">
             <div class="avatar-wrapper">
-                <!-- Đã cập nhật ảnh Hacker cực ngầu được tạo từ mạng AI -->
-                <img src="https://i.pinimg.com/736x/21/df/b2/21dfb2c8928dbbe06ebbc29d911b64ff.jpg" alt="Nguyen Huy Avatar" class="avatar">
+                <!-- Đã cập nhật ảnh Hacker Neon, thêm crossorigin và referrerpolicy để chống lỗi -->
+                <img src="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?q=80&w=500&h=500&fit=crop" 
+                     alt="Nguyen Huy Avatar" 
+                     class="avatar"
+                     crossorigin="anonymous"
+                     referrerpolicy="no-referrer">
             </div>
             
             <p class="greeting">Hello everyone. I'm Nguyen Huy</p>
@@ -347,11 +350,10 @@
             </ul>
         </section>
 
-        <!-- Video YOUTUBE HTML Course -->
+        <!-- Video YOUTUBE -->
         <section class="card">
-            <h2 class="section-title"><i class="fab fa-youtube" style="color: #ff0000;"></i> HTML TUTORIAL.</h2>
+            <h2 class="section-title"><i class="fab fa-youtube" style="color: #ff0000;"></i> VIDEO CHỦ ĐỀ.</h2>
             <div class="video-container">
-                <!-- Chèn video YouTube của Bro Code (HD13eq_Pmp8) -->
                 <iframe src="https://www.youtube.com/embed/HD13eq_Pmp8" 
                         title="YouTube video player" 
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
