@@ -27,7 +27,6 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Outfit', sans-serif;
-            /* XOÁ HIỆU ỨNG CHỚP XANH KHI BẤM TRÊN ĐIỆN THOẠI */
             -webkit-tap-highlight-color: transparent; 
         }
 
@@ -152,7 +151,7 @@
             outline: none;
         }
 
-        /* --- EQUALIZER GRAPH (THANH NHẢY) --- */
+        /* --- EQUALIZER GRAPH --- */
         .equalizer-graph {
             background-color: #0f0f11;
             border-radius: 15px;
@@ -215,7 +214,6 @@
             transform: translateY(20px);
             animation: slideUpFade 0.6s ease forwards;
             transition: all 0.3s ease;
-            -webkit-tap-highlight-color: transparent; 
         }
 
         .about-list li:nth-child(1) { animation-delay: 0.1s; }
@@ -245,7 +243,7 @@
             transform: scale(1.2);
         }
 
-        /* --- VIDEO SECTION --- */
+        /* --- VIDEO SECTION (YOUTUBE EMBED) --- */
         .video-container {
             width: 100%;
             border-radius: 15px;
@@ -253,12 +251,19 @@
             border: 2px solid #2a2a2d;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
             background-color: #000;
+            /* Giữ đúng tỷ lệ 16:9 cho video Youtube */
+            position: relative;
+            padding-bottom: 56.25%; 
+            height: 0;
         }
 
-        .video-container video {
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
-            height: auto;
-            display: block; /* Tránh viền đen thừa dưới video */
+            height: 100%;
+            border: none;
         }
 
         /* --- SKILLS SECTION --- */
@@ -311,7 +316,8 @@
         <!-- Header Card -->
         <header class="card profile-header">
             <div class="avatar-wrapper">
-                <img src="https://i.pinimg.com/736x/87/11/4a/87114a8f949437190011ec8c4e47087f.jpg" alt="Nguyen Huy Avatar" class="avatar">
+                <!-- Đã cập nhật ảnh Hacker cực ngầu được tạo từ mạng AI -->
+                <img src="https://i.pinimg.com/736x/21/df/b2/21dfb2c8928dbbe06ebbc29d911b64ff.jpg" alt="Nguyen Huy Avatar" class="avatar">
             </div>
             
             <p class="greeting">Hello everyone. I'm Nguyen Huy</p>
@@ -341,15 +347,16 @@
             </ul>
         </section>
 
-        <!-- Video Card MỚI THÊM -->
+        <!-- Video YOUTUBE HTML Course -->
         <section class="card">
-            <h2 class="section-title"><i class="fas fa-play-circle"></i> MY VIDEO.</h2>
+            <h2 class="section-title"><i class="fab fa-youtube" style="color: #ff0000;"></i> HTML TUTORIAL.</h2>
             <div class="video-container">
-                <!-- Chèn tên file video của bạn vào phần src dưới đây -->
-                <video controls controlsList="nodownload">
-                    <source src="1000000619.mp4" type="video/mp4">
-                    Trình duyệt của bạn không hỗ trợ phát video này.
-                </video>
+                <!-- Chèn video YouTube của Bro Code (HD13eq_Pmp8) -->
+                <iframe src="https://www.youtube.com/embed/HD13eq_Pmp8" 
+                        title="YouTube video player" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                </iframe>
             </div>
         </section>
 
