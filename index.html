@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dang Khoa Profile</title>
+    <title>NGUYEN HUY Profile</title>
     <!-- Import FontAwesome cho các icon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Import Google Fonts -->
@@ -67,10 +67,12 @@
         }
 
         .avatar {
+            display: block;
             width: 100%;
             height: 100%;
             border-radius: 50%;
             object-fit: cover;
+            background-color: #2a2a2d; /* Màu nền dự phòng nếu ảnh lỗi */
             border: 4px solid rgba(255, 255, 255, 0.8);
             box-shadow: 0 0 30px rgba(0, 255, 255, 0.4), 0 0 60px rgba(255, 0, 255, 0.2);
             position: relative;
@@ -87,7 +89,6 @@
         .name {
             font-size: 38px;
             font-weight: 800;
-            /* Tạo hiệu ứng gradient cho tên giống trong video */
             background: linear-gradient(to right, #ffffff, #ffb6ff, #b6ffff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -152,7 +153,6 @@
             background-color: #1e1e24;
         }
         
-        /* Đổ màu ngẫu nhiên cho pixels giả lập */
         .pixel.active-1 { background-color: #0e4429; }
         .pixel.active-2 { background-color: #006d32; }
         .pixel.active-3 { background-color: #26a641; }
@@ -192,7 +192,7 @@
         }
 
         .about-list i {
-            color: #ff7eb3; /* Màu hồng nhạt cho icon */
+            color: #ff7eb3;
             width: 20px;
             text-align: center;
         }
@@ -224,7 +224,6 @@
             border-radius: 10px;
         }
 
-        /* Màu riêng cho từng skill */
         .html-css { width: 95%; background: var(--skill-html); }
         .python { width: 90%; background: var(--skill-python); }
         .node { width: 85%; background: var(--skill-node); }
@@ -248,14 +247,14 @@
         <!-- Header Card -->
         <header class="card profile-header">
             <div class="avatar-wrapper">
-                <!-- Avatar Mèo của bạn -->
-                <img src="1000000615.jpg" alt="Dang Khoa Avatar" class="avatar">
+                <!-- Avatar Mèo -->
+                <img src="1000000615.jpg" alt="Nguyen Huy Avatar" class="avatar">
             </div>
             
-            <p class="greeting">Hello everyone. I'm DangKhoa Dev</p>
-            <h1 class="name">Dang Khoa</h1>
-            <p class="role">Full Stack Developer</p>
-            <p class="hashtag">#dangkhoa_developer_fullstack</p>
+            <p class="greeting">Hello everyone. I'm Nguyen Huy</p>
+            <h1 class="name">NGUYEN HUY</h1>
+            <p class="role">CEO Website & Reseller Free Fire</p>
+            <p class="hashtag">#nguyenhuy_ceo_reseller</p>
 
             <div class="social-links">
                 <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
@@ -266,23 +265,17 @@
             </div>
 
             <!-- Bảng Contribution giả lập -->
-            <div class="contribution-graph" id="graph">
-                <!-- Javascript ở dưới sẽ tạo các pixel cho bảng này -->
-            </div>
+            <div class="contribution-graph" id="graph"></div>
         </header>
 
         <!-- About Me Card -->
         <section class="card">
             <h2 class="section-title"><i class="far fa-user-circle"></i> ABOUT ME.</h2>
             <ul class="about-list">
-                <li><i class="far fa-calendar-alt"></i> 14/12/20xx (Nhan Ma)</li>
-                <li><i class="fas fa-briefcase"></i> Dev Fullstack & Security</li>
-                <li><i class="fas fa-heart"></i> Lap trinh, Nghe nhac, Code</li>
-                <li><i class="fas fa-map-marker-alt"></i> TP.Ha Noi, Viet Nam</li>
-                <li><i class="far fa-envelope"></i> nkhoadz8386@gmail.com</li>
-                <li><i class="fab fa-telegram-plane"></i> t.me/TmNguyenDangKhoa</li>
-                <li><i class="fas fa-code"></i> Thich code Dao, Hay Fake Style</li>
-                <li><i class="fas fa-shield-alt"></i> Dang phat trien Anti-DDoS</li>
+                <li><i class="far fa-calendar-alt"></i> 15/10/20xx</li>
+                <li><i class="fas fa-briefcase"></i> Ceo website & reseller free fire</li>
+                <li><i class="fas fa-map-marker-alt"></i> TP.Lâm Đồng , viet nam</li>
+                <li><i class="far fa-envelope"></i> resellers.nhuydz@gmail.com</li>
             </ul>
         </section>
 
@@ -333,22 +326,19 @@
 
         <!-- Footer -->
         <footer class="footer">
-            COPYRIGHT © 2026 DANGKHOADEV<br>
+            COPYRIGHT © 2026 NGUYENHUY<br>
             DEVELOPER - ALL RIGHTS RESERVED
         </footer>
 
     </div>
 
-    <!-- Script nhỏ để tạo hiệu ứng bảng hoạt động (Contribution Graph) -->
     <script>
         const graph = document.getElementById('graph');
         const classes = ['', 'active-1', 'active-2', 'active-3', 'active-4', 'active-blue', 'active-yellow'];
         
-        // Tạo 140 ô vuông nhỏ
         for(let i = 0; i < 140; i++) {
             const pixel = document.createElement('div');
             pixel.className = 'pixel';
-            // Tạo xác suất ngẫu nhiên để một số ô có màu
             if (Math.random() > 0.5) {
                 const randomClass = classes[Math.floor(Math.random() * classes.length)];
                 pixel.classList.add(randomClass);
