@@ -141,7 +141,6 @@
             text-decoration: none;
             font-size: 18px;
             transition: all 0.3s ease;
-            /* Đảm bảo không hiện viền khi focus */
             outline: none; 
         }
 
@@ -182,7 +181,7 @@
             transition: background-color 0.1s ease, box-shadow 0.1s ease;
         }
 
-        /* --- ABOUT ME SECTION (HIỆU ỨNG BIO) --- */
+        /* --- ABOUT ME SECTION --- */
         .section-title {
             font-size: 18px;
             font-weight: 700;
@@ -216,7 +215,7 @@
             transform: translateY(20px);
             animation: slideUpFade 0.6s ease forwards;
             transition: all 0.3s ease;
-            -webkit-tap-highlight-color: transparent; /* Fix thêm cho bio */
+            -webkit-tap-highlight-color: transparent; 
         }
 
         .about-list li:nth-child(1) { animation-delay: 0.1s; }
@@ -244,6 +243,22 @@
         .about-list li:hover i, .about-list li:active i {
             color: var(--accent-green);
             transform: scale(1.2);
+        }
+
+        /* --- VIDEO SECTION --- */
+        .video-container {
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #2a2a2d;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            background-color: #000;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: auto;
+            display: block; /* Tránh viền đen thừa dưới video */
         }
 
         /* --- SKILLS SECTION --- */
@@ -296,7 +311,6 @@
         <!-- Header Card -->
         <header class="card profile-header">
             <div class="avatar-wrapper">
-                <!-- SỬ DỤNG LINK ẢNH TRỰC TUYẾN ĐỂ CHẮC CHẮN HIỂN THỊ 100% -->
                 <img src="https://i.pinimg.com/736x/87/11/4a/87114a8f949437190011ec8c4e47087f.jpg" alt="Nguyen Huy Avatar" class="avatar">
             </div>
             
@@ -325,6 +339,18 @@
                 <li><i class="fas fa-map-marker-alt"></i> TP.Lâm Đồng , viet nam</li>
                 <li><i class="far fa-envelope"></i> resellers.nhuydz@gmail.com</li>
             </ul>
+        </section>
+
+        <!-- Video Card MỚI THÊM -->
+        <section class="card">
+            <h2 class="section-title"><i class="fas fa-play-circle"></i> MY VIDEO.</h2>
+            <div class="video-container">
+                <!-- Chèn tên file video của bạn vào phần src dưới đây -->
+                <video controls controlsList="nodownload">
+                    <source src="1000000619.mp4" type="video/mp4">
+                    Trình duyệt của bạn không hỗ trợ phát video này.
+                </video>
+            </div>
         </section>
 
         <!-- Skill Language Card -->
