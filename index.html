@@ -20,6 +20,10 @@
             --skill-python: linear-gradient(90deg, #ff007f, #7a00ff);
             --skill-node: linear-gradient(90deg, #00ffcc, #0066ff);
             --skill-db: linear-gradient(90deg, #ffcc00, #ff0055);
+            /* Màu Aura từ video: Xanh lam, Tím, Trắng sáng */
+            --aura-blue: rgba(0, 195, 255, 0.8);
+            --aura-purple: rgba(183, 0, 255, 0.8);
+            --aura-white: rgba(255, 255, 255, 0.9);
         }
 
         * {
@@ -60,7 +64,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* --- HEADER & AVATAR VỚI HIỆU ỨNG LỬA --- */
+        /* --- HEADER & AVATAR VỚI HIỆU ỨNG AURA GIỐNG VIDEO --- */
         .profile-header {
             text-align: center;
         }
@@ -68,7 +72,7 @@
         .avatar-wrapper {
             width: 160px;
             height: 160px;
-            margin: 10px auto 30px; /* Tăng khoảng cách để lửa không lẹm chữ */
+            margin: 20px auto 30px; 
             position: relative;
             display: flex;
             justify-content: center;
@@ -76,39 +80,63 @@
             z-index: 1;
         }
 
-        /* Tạo vòng lửa cứng (core) và vòng toả nhiệt (glow) */
-        .avatar-wrapper::before,
+        /* Hiệu ứng tia sáng chĩa ra ngoài mô phỏng khung hào quang */
+        .avatar-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -15px; left: -15px; right: -15px; bottom: -15px;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0%,
+                var(--aura-blue) 10%,
+                var(--aura-purple) 20%,
+                transparent 30%,
+                var(--aura-blue) 40%,
+                var(--aura-purple) 50%,
+                transparent 60%,
+                var(--aura-blue) 70%,
+                var(--aura-white) 80%,
+                transparent 90%,
+                var(--aura-purple) 100%
+            );
+            z-index: -2;
+            animation: rotateAura 6s linear infinite;
+            filter: blur(8px);
+        }
+
+        /* Quầng sáng tổng thể nhấp nháy */
         .avatar-wrapper::after {
             content: '';
             position: absolute;
-            top: -8px; 
-            left: -8px; 
-            right: -8px; 
-            bottom: -8px;
+            top: -5px; left: -5px; right: -5px; bottom: -5px;
             border-radius: 50%;
-            /* Gradient màu lửa: Đỏ -> Cam -> Vàng -> Cam -> Đỏ */
-            background: conic-gradient(
-                #ff0000, #ff5500, #ffaa00, #ffeedd, #ffaa00, #ff5500, #ff0000
-            );
+            box-shadow: 
+                0 0 20px var(--aura-blue),
+                0 0 40px var(--aura-purple),
+                0 0 60px var(--aura-white),
+                inset 0 0 15px var(--aura-blue);
             z-index: -1;
-            animation: spin-fire 2.5s linear infinite;
+            animation: pulseAura 2s ease-in-out infinite alternate;
         }
 
-        /* Vòng sau toả sáng (Blur effect) tạo cảm giác rực cháy */
-        .avatar-wrapper::after {
-            filter: blur(20px);
-            opacity: 0.85;
-            animation: spin-fire 2.5s linear infinite, pulse-fire 1.5s alternate infinite;
+        @keyframes rotateAura {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.05); }
+            100% { transform: rotate(360deg) scale(1); }
         }
 
-        @keyframes spin-fire {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        @keyframes pulse-fire {
-            0% { opacity: 0.6; filter: blur(15px); }
-            100% { opacity: 1; filter: blur(25px); }
+        @keyframes pulseAura {
+            0% { 
+                opacity: 0.7; 
+                transform: scale(0.95);
+                box-shadow: 0 0 15px var(--aura-blue), 0 0 30px var(--aura-purple);
+            }
+            100% { 
+                opacity: 1; 
+                transform: scale(1.02);
+                box-shadow: 0 0 30px var(--aura-blue), 0 0 60px var(--aura-purple), 0 0 90px var(--aura-white);
+            }
         }
 
         .avatar {
@@ -118,8 +146,8 @@
             aspect-ratio: 1 / 1; 
             border-radius: 50%;
             object-fit: cover;
-            background-color: #2a2a2d;
-            border: 5px solid var(--card-bg); /* Tạo màng ngăn giữa ảnh và lửa */
+            /* Viền trắng mỏng giống trong video */
+            border: 2px solid rgba(255, 255, 255, 0.8);
             position: relative;
             z-index: 2;
         }
@@ -349,7 +377,7 @@
         <!-- Header Card -->
         <header class="card profile-header">
             <div class="avatar-wrapper">
-                <!-- Đã thêm viền xoay lửa bốc cháy đằng sau ảnh -->
+                <!-- Vẫn giữ ảnh hacker ngầu cho bạn -->
                 <img src="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?q=80&w=500&h=500&fit=crop" 
                      alt="Nguyen Huy Avatar" 
                      class="avatar"
